@@ -14,11 +14,17 @@ class Container
     /** @var array<string,object> */
     private array $instances = [];
 
-    public function get(string $name)
+    public function get(string $name): object
     {
-        return null === ($this->instances[$name] ?? null)
-            ? $this->resolve($name)
-            : $this->instances[$name];
+        if (isset($this->instances[$name])) {
+            return $this->instances[$name];
+        }
+
+        $instance = $this->resolve($name);
+
+        $this->instances[$name] = $instance;
+
+        return $instance;
     }
 
     private function resolve(string $name)
